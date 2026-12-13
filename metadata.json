@@ -1,0 +1,6 @@
+{
+  "name": "Local Market",
+  "description": "Hyperlocal marketplace connecting nearby shop owners and buyers with GPS discovery, category and photo search, shop profiles, ratings, and seller plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

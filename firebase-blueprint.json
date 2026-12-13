@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile storing selected marketplace role and display info.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["BUYER", "SELLER"],
+          "description": "Active marketplace role."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "role", "displayName", "createdAt", "updatedAt"]
+    },
+    "SearchHistoryEntry": {
+      "title": "SearchHistoryEntry",
+      "description": "Private buyer search history entry isolated under the buyer's user document.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner buyer UID."
+        },
+        "queryText": {
+          "type": "string",
+          "description": "Search text or AI-extracted photo query."
+        },
+        "category": {
+          "type": "string",
+          "description": "Selected category filter if any."
+        },
+        "searchType": {
+          "type": "string",
+          "enum": ["TEXT", "CATEGORY", "PHOTO"],
+          "description": "Type of search performed."
+        },
+        "radiusKm": {
+          "type": "integer",
+          "description": "GPS discovery radius in kilometers."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "queryText", "category", "searchType", "radiusKm", "createdAt"]
+    },
+    "SellerSubscription": {
+      "title": "SellerSubscription",
+      "description": "Seller subscription plan selection isolated to the seller's user record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Seller UID."
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["MONTHLY_99", "HALF_YEAR_499", "YEARLY_999", "LIFETIME_5999"],
+          "description": "Selected seller subscription tier."
+        },
+        "planName": {
+          "type": "string",
+          "description": "Human-readable plan title."
+        },
+        "priceInr": {
+          "type": "integer",
+          "description": "Plan price in INR."
+        },
+        "durationLabel": {
+          "type": "string",
+          "description": "Duration label (e.g. 1 month, 6 months, 1 year, Lifetime)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "CANCELLED"],
+          "description": "Subscription status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "planId", "planName", "priceInr", "durationLabel", "status", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Local shop storefront profile with GPS location and main category.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the shop owner."
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Name of the shop owner."
+        },
+        "shopName": {
+          "type": "string",
+          "description": "Storefront name."
+        },
+        "shopAddress": {
+          "type": "string",
+          "description": "Street address of the shop."
+        },
+        "mainCategory": {
+          "type": "string",
+          "description": "Primary shop category."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "WGS84 latitude."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "WGS84 longitude."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional business contact number."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional shop description."
+        },
+        "activePlan": {
+          "type": "string",
+          "enum": ["FREE_TRIAL", "MONTHLY_99", "HALF_YEAR_499", "YEARLY_999", "LIFETIME_5999"],
+          "description": "Current seller subscription plan."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the shop is visible to nearby buyers."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["ownerId", "ownerName", "shopName", "shopAddress", "mainCategory", "latitude", "longitude", "activePlan", "active", "createdAt", "updatedAt"]
+    },
+    "ShopRating": {
+      "title": "ShopRating",
+      "description": "Buyer rating and review for a local shop.",
+      "type": "object",
+      "properties": {
+        "shopId": {
+          "type": "string",
+          "description": "Target shop ID."
+        },
+        "buyerId": {
+          "type": "string",
+          "description": "Reviewer UID."
+        },
+        "buyerName": {
+          "type": "string",
+          "description": "Reviewer display name."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Review text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["shopId", "buyerId", "buyerName", "stars", "comment", "createdAt", "updatedAt"]
+    },
+    "ShopImpression": {
+      "title": "ShopImpression",
+      "description": "Anonymous view/tap statistic for a shop's own analytics without customer PII.",
+      "type": "object",
+      "properties": {
+        "shopId": {
+          "type": "string",
+          "description": "Shop ID."
+        },
+        "shopOwnerId": {
+          "type": "string",
+          "description": "Denormalized shop owner UID for owner-only stats queries."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["SHOP_VIEW", "PRODUCT_VIEW"],
+          "description": "Type of anonymous engagement event."
+        },
+        "productId": {
+          "type": "string",
+          "description": "Optional product ID for PRODUCT_VIEW."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["shopId", "shopOwnerId", "eventType", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product listing belonging to a local shop with multiple photos, price, and availability.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Shop owner UID."
+        },
+        "shopId": {
+          "type": "string",
+          "description": "Parent shop ID."
+        },
+        "shopName": {
+          "type": "string",
+          "description": "Denormalized shop name for product card display."
+        },
+        "shopAddress": {
+          "type": "string",
+          "description": "Denormalized shop address for product card display."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Denormalized shop latitude for 5-10km GPS filtering."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Denormalized shop longitude for 5-10km GPS filtering."
+        },
+        "name": {
+          "type": "string",
+          "description": "Product title."
+        },
+        "description": {
+          "type": "string",
+          "description": "Product details."
+        },
+        "category": {
+          "type": "string",
+          "description": "Product category."
+        },
+        "priceInr": {
+          "type": "number",
+          "description": "Price in INR."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the product is currently available for purchase in-store."
+        },
+        "stockLabel": {
+          "type": "string",
+          "enum": ["IN_STOCK", "LIMITED", "OUT_OF_STOCK"],
+          "description": "Availability status label."
+        },
+        "photoUrls": {
+          "type": "array",
+          "description": "Up to 4 product image URLs or compressed JPEG data URIs."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 search keywords for text and photo matching."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["ownerId", "shopId", "shopName", "shopAddress", "latitude", "longitude", "name", "description", "category", "priceInr", "available", "stockLabel", "photoUrls", "tags", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account and active role."
+    },
+    "/users/{userId}/search_history/{searchId}": {
+      "schema": { "$ref": "#/entities/SearchHistoryEntry" },
+      "description": "Buyer personal search queries isolated from sellers."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/SellerSubscription" },
+      "description": "Seller subscription plan records isolated to the owner."
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Local shop profiles with GPS location and category."
+    },
+    "/shops/{shopId}/ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/ShopRating" },
+      "description": "Verified buyer ratings and reviews for each shop."
+    },
+    "/shops/{shopId}/impressions/{impressionId}": {
+      "schema": { "$ref": "#/entities/ShopImpression" },
+      "description": "Anonymous engagement metrics visible only to the shop owner."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shop products with photos, price, and availability."
+    }
+  }
+}
